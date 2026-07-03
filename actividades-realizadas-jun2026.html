@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividades Realizadas · 8–30 Jun 2026 · Peru Tractor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#080b16;
+    --bg2:#0d1220;
+    --panel:#121a2e;
+    --panel2:#0f1626;
+    --line:rgba(123,95,255,.18);
+    --purple:#7B5FFF;
+    --teal:#00FFD1;
+    --amber:#F4A93C;
+    --amber2:#FFC978;
+    --txt:#E7ECF7;
+    --muted:#8A96B4;
+    --muted2:#5d688a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Exo 2',sans-serif;
+    background:
+      radial-gradient(1200px 700px at 12% -8%, rgba(123,95,255,.16), transparent 60%),
+      radial-gradient(1000px 620px at 92% 6%, rgba(0,255,209,.09), transparent 55%),
+      radial-gradient(900px 900px at 50% 120%, rgba(244,169,60,.07), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.55;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 26px 70px}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:linear-gradient(160deg, rgba(18,26,46,.9), rgba(10,14,26,.6));
+    padding:38px 40px;
+    overflow:hidden;
+    box-shadow:0 30px 80px -40px rgba(0,0,0,.8);
+  }
+  header::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent, rgba(123,95,255,.06) 40%, rgba(0,255,209,.05) 60%, transparent);
+    pointer-events:none;
+  }
+  .brandrow{display:flex;align-items:center;gap:16px;margin-bottom:26px;position:relative;z-index:2}
+  .sigil{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(244,169,60,.5))}
+  .brandtxt{display:flex;flex-direction:column;line-height:1.1}
+  .brandtxt b{font-family:'Orbitron';font-weight:900;letter-spacing:3px;font-size:15px;color:var(--amber2)}
+  .brandtxt span{font-size:11px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);
+    padding:6px 14px;border:1px solid rgba(0,255,209,.28);border-radius:100px;
+    background:rgba(0,255,209,.05);margin-bottom:18px;position:relative;z-index:2;
+  }
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{
+    font-family:'Orbitron';font-weight:900;font-size:clamp(30px,5vw,50px);
+    line-height:1.05;letter-spacing:.5px;position:relative;z-index:2;
+    background:linear-gradient(100deg,#fff 10%, var(--purple) 55%, var(--teal) 95%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .subline{margin-top:14px;font-size:16px;color:var(--muted);position:relative;z-index:2;max-width:640px}
+  .metarow{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;position:relative;z-index:2}
+  .chip{font-size:13px;color:var(--txt);padding:7px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(123,95,255,.06)}
+  .chip b{color:var(--amber2);font-weight:600}
+
+  /* ---------- KPIS ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px}
+  .kpi{
+    border:1px solid var(--line);border-radius:16px;padding:20px 16px;
+    background:linear-gradient(165deg, var(--panel), var(--panel2));
+    position:relative;overflow:hidden;transition:transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .kpi:hover{transform:translateY(-5px);border-color:rgba(0,255,209,.4);box-shadow:0 20px 40px -25px rgba(0,255,209,.5)}
+  .kpi .num{font-family:'Orbitron';font-weight:900;font-size:34px;line-height:1;color:#fff}
+  .kpi .lbl{font-size:11.5px;letter-spacing:.6px;color:var(--muted);margin-top:9px;text-transform:uppercase}
+  .kpi .bar{height:3px;border-radius:3px;margin-top:14px;width:100%}
+  .kpi.k1 .num{color:var(--amber2)} .kpi.k1 .bar{background:linear-gradient(90deg,var(--amber),transparent)}
+  .kpi.k2 .num{color:var(--purple)} .kpi.k2 .bar{background:linear-gradient(90deg,var(--purple),transparent)}
+  .kpi.k3 .num{color:var(--teal)} .kpi.k3 .bar{background:linear-gradient(90deg,var(--teal),transparent)}
+  .kpi.k4 .num{color:#FF7BC5} .kpi.k4 .bar{background:linear-gradient(90deg,#FF7BC5,transparent)}
+  .kpi.k5 .num{color:#5FD0FF} .kpi.k5 .bar{background:linear-gradient(90deg,#5FD0FF,transparent)}
+  .kpi.k6 .num{color:#B49BFF} .kpi.k6 .bar{background:linear-gradient(90deg,#B49BFF,transparent)}
+
+  /* ---------- LAYOUT ---------- */
+  .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:26px}
+  .card{
+    border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(165deg, rgba(18,26,46,.7), rgba(12,17,32,.55));
+    padding:26px;
+  }
+  .card h3{font-family:'Orbitron';font-weight:700;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .card h3::before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(var(--purple),var(--teal))}
+  .chartbox{position:relative;height:290px}
+  .legend{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .legend .li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+  .legend .li b{color:var(--txt);font-weight:600;margin-left:auto;font-family:'Orbitron';font-size:13px}
+  .legend .sw{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+
+  /* ---------- SECTIONS ---------- */
+  .section{margin-top:40px}
+  .sechead{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .sechead .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;font-size:20px;border:1px solid var(--line)}
+  .sechead h2{font-family:'Orbitron';font-weight:700;font-size:19px;letter-spacing:1px}
+  .sechead .cnt{margin-left:auto;font-family:'Orbitron';font-size:13px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:100px}
+
+  .tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .task{
+    display:flex;gap:15px;align-items:flex-start;
+    border:1px solid var(--line);border-radius:14px;padding:17px 18px;
+    background:linear-gradient(165deg, var(--panel), var(--panel2));
+    transition:transform .28s, border-color .28s, background .28s;
+    opacity:0;transform:translateY(16px);
+  }
+  .task.show{opacity:1;transform:translateY(0)}
+  .task:hover{transform:translateX(5px);border-color:var(--accent,var(--purple))}
+  .task .n{
+    font-family:'Orbitron';font-weight:700;font-size:13px;flex-shrink:0;
+    width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+    color:#0a0e1a;background:var(--accent,var(--purple));
+  }
+  .task .t{font-size:14.5px;color:var(--txt)}
+  .task .t small{display:block;color:var(--muted2);font-size:12px;margin-top:4px}
+
+  /* section accents */
+  .s-onb{--accent:var(--purple)} .s-onb .ico{background:rgba(123,95,255,.12);color:var(--purple)}
+  .s-inf{--accent:var(--amber)}  .s-inf .ico{background:rgba(244,169,60,.12);color:var(--amber2)}
+  .s-pol{--accent:var(--teal)}   .s-pol .ico{background:rgba(0,255,209,.12);color:var(--teal)}
+  .s-rep{--accent:#5FD0FF}       .s-rep .ico{background:rgba(95,208,255,.12);color:#5FD0FF}
+  .s-rrhh{--accent:#FF7BC5}      .s-rrhh .ico{background:rgba(255,123,197,.12);color:#FF7BC5}
+
+  /* supervision block */
+  .super{
+    margin-top:40px;border:1px solid rgba(244,169,60,.35);border-radius:20px;
+    background:linear-gradient(120deg, rgba(244,169,60,.1), rgba(18,26,46,.6));
+    padding:32px 34px;position:relative;overflow:hidden;
+  }
+  .super::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,169,60,.18),transparent 70%)}
+  .super .tag{font-family:'Orbitron';font-size:12px;letter-spacing:3px;color:var(--amber2);text-transform:uppercase}
+  .super h4{font-family:'Orbitron';font-weight:700;font-size:22px;margin:10px 0 12px;color:#fff}
+  .super p{color:var(--muted);font-size:15px;max-width:760px}
+  .super .flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .super .flow span{font-size:12.5px;color:var(--amber2);border:1px solid rgba(244,169,60,.3);padding:6px 13px;border-radius:100px;background:rgba(244,169,60,.05)}
+
+  footer{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  footer .who{font-size:13.5px;color:var(--muted)}
+  footer .who b{color:var(--amber2);font-family:'Orbitron';font-weight:700;letter-spacing:.5px}
+  footer .who span{color:var(--muted2)}
+  footer .mark{font-family:'Orbitron';font-size:12px;letter-spacing:3px;color:var(--muted2)}
+
+  @media(max-width:900px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .tasks{grid-template-columns:1fr}
+    header{padding:30px 24px}
+    .wrap{padding:28px 16px 50px}
+  }
+  @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brandrow">
+      <svg class="sigil" viewBox="0 0 100 100" fill="none">
+        <path d="M50 8 L84 30 L84 62 C84 80 50 94 50 94 C50 94 16 80 16 62 L16 30 Z" stroke="#F4A93C" stroke-width="2.5" fill="rgba(244,169,60,0.05)"/>
+        <circle cx="37" cy="42" r="3" fill="#F4A93C"/><circle cx="50" cy="38" r="3" fill="#FFC978"/><circle cx="63" cy="42" r="3" fill="#F4A93C"/>
+        <circle cx="40" cy="55" r="2.4" fill="#F4A93C"/><circle cx="50" cy="58" r="2.4" fill="#FFC978"/><circle cx="60" cy="55" r="2.4" fill="#F4A93C"/>
+        <path d="M42 70 Q50 76 58 70" stroke="#F4A93C" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="brandtxt"><b>GRIMA</b><span>Peru Tractor · Operaciones</span></div>
+    </div>
+
+    <div class="kicker"><span class="dot"></span>Informe de gestión — Categoría 3 · Operaciones</div>
+    <h1>Actividades Realizadas</h1>
+    <p class="subline">Resumen ejecutivo del trabajo desarrollado en las áreas de Almacén, Despacho, Logística e Importaciones durante el primer periodo de gestión.</p>
+    <div class="metarow">
+      <div class="chip">Periodo · <b>8 – 30 junio 2026</b></div>
+      <div class="chip">Total actividades · <b>22</b></div>
+      <div class="chip">Áreas intervenidas · <b>5</b></div>
+    </div>
+
+    <!-- KPIS -->
+    <div class="kpis">
+      <div class="kpi k1"><div class="num">22</div><div class="lbl">Actividades</div><div class="bar"></div></div>
+      <div class="kpi k2"><div class="num">8</div><div class="lbl">Reuniones y diagnóstico</div><div class="bar"></div></div>
+      <div class="kpi k3"><div class="num">4</div><div class="lbl">Mejoras operativas</div><div class="bar"></div></div>
+      <div class="kpi k4"><div class="num">3</div><div class="lbl">Políticas y control</div><div class="bar"></div></div>
+      <div class="kpi k5"><div class="num">3</div><div class="lbl">Reportes implementados</div><div class="bar"></div></div>
+      <div class="kpi k6"><div class="num">3</div><div class="lbl">Gestiones de personal</div><div class="bar"></div></div>
+    </div>
+  </header>
+
+  <!-- CHART + RESUMEN -->
+  <div class="grid2">
+    <div class="card">
+      <h3>Distribución por eje de trabajo</h3>
+      <div class="chartbox"><canvas id="chart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Lectura del periodo</h3>
+      <div class="legend" id="legend"></div>
+      <p style="margin-top:20px;color:var(--muted);font-size:14px">
+        El periodo se concentró en el <b style="color:var(--txt)">reconocimiento integral de las áreas</b>,
+        el diagnóstico de flujos actuales y la puesta en marcha de mejoras concretas en despacho y almacén,
+        junto con la formalización de políticas y reportes diarios delegados al equipo.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1 -->
+  <div class="section s-onb">
+    <div class="sechead"><div class="ico">👥</div><h2>Onboarding y Reconocimiento</h2><div class="cnt">8 actividades</div></div>
+    <div class="tasks" data-anim>
+      <div class="task"><div class="n">1</div><div class="t">Onboarding con Jefe de Ventas</div></div>
+      <div class="task"><div class="n">2</div><div class="t">Reunión con equipo de trabajo <small>Importaciones</small></div></div>
+      <div class="task"><div class="n">3</div><div class="t">Reunión con equipo de trabajo <small>Logística</small></div></div>
+      <div class="task"><div class="n">4</div><div class="t">Reunión con equipo de trabajo <small>Despacho</small></div></div>
+      <div class="task"><div class="n">5</div><div class="t">Reunión con equipo de trabajo <small>Almacén</small></div></div>
+      <div class="task"><div class="n">6</div><div class="t">Reunión de reconocimiento con equipo de Ventas <small>Sede principal</small></div></div>
+      <div class="task"><div class="n">7</div><div class="t">Reunión de reconocimiento con equipo de Ventas <small>Tienda Arriola</small></div></div>
+      <div class="task"><div class="n">8</div><div class="t">Diagnóstico de flujos de trabajo actuales</div></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <div class="section s-inf">
+    <div class="sechead"><div class="ico">🏗️</div><h2>Infraestructura y Optimización</h2><div class="cnt">4 actividades</div></div>
+    <div class="tasks" data-anim>
+      <div class="task"><div class="n">9</div><div class="t">Ampliación del área de despacho <small>Corte de malla</small></div></div>
+      <div class="task"><div class="n">10</div><div class="t">Compra de racks para despacho <small>Optimizar flujo de trabajo</small></div></div>
+      <div class="task"><div class="n">11</div><div class="t">Implementación de radios <small>Mejorar la comunicación</small></div></div>
+      <div class="task"><div class="n">13</div><div class="t">Cambio de abastecimiento de plástico film al área de despacho</div></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3 -->
+  <div class="section s-pol">
+    <div class="sechead"><div class="ico">📋</div><h2>Políticas y Control</h2><div class="cnt">3 actividades</div></div>
+    <div class="tasks" data-anim>
+      <div class="task"><div class="n">12</div><div class="t">Elaboración de política del uso de las radios</div></div>
+      <div class="task"><div class="n">14</div><div class="t">Elaboración de política del uso del GPS</div></div>
+      <div class="task"><div class="n">15</div><div class="t">Control de packing y picking con sellos</div></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4 -->
+  <div class="section s-rep">
+    <div class="sechead"><div class="ico">📊</div><h2>Reportes Operativos Diarios</h2><div class="cnt">3 actividades</div></div>
+    <div class="tasks" data-anim>
+      <div class="task"><div class="n">16</div><div class="t">Reporte de almacén de guías emitidas diariamente <small>Delegado a secretaria de ventas</small></div></div>
+      <div class="task"><div class="n">17</div><div class="t">Reporte de despachos realizados diariamente <small>Delegado a responsable de despachos</small></div></div>
+      <div class="task"><div class="n">18</div><div class="t">Reporte de devoluciones realizadas <small>Delegado a secretaria de ventas</small></div></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 5 -->
+  <div class="section s-rrhh">
+    <div class="sechead"><div class="ico">🧑‍🔧</div><h2>Gestión de Personal</h2><div class="cnt">3 actividades</div></div>
+    <div class="tasks" data-anim>
+      <div class="task"><div class="n">19</div><div class="t">Incorporación de personal motorizado en Despacho</div></div>
+      <div class="task"><div class="n">20</div><div class="t">Reclutamiento de personal para Almacén Central <small>x2 posiciones</small></div></div>
+      <div class="task"><div class="n">21</div><div class="t">Incorporación de personal de Almacén en AQP</div></div>
+    </div>
+  </div>
+
+  <!-- SUPERVISIÓN -->
+  <div class="super">
+    <div class="tag">Actividad transversal · 22</div>
+    <h4>Supervisión diaria y constante del flujo operativo</h4>
+    <p>Acompañamiento permanente a la operación para asegurar continuidad y detectar puntos de mejora en tiempo real.</p>
+    <div class="flow">
+      <span>Almacén</span><span>Despacho</span><span>Devoluciones</span><span>Importaciones</span>
+      <span>Traslados entre tiendas</span><span>Recojo de compras locales</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="who">
+      <b>Alexis Brian Ramírez Ramírez</b><br>
+      <span>Negocios Internacionales · Administrador de Empresas · Developer</span>
+    </div>
+    <div class="mark">GRIMA · JUN 2026</div>
+  </footer>
+
+</div>
+
+<script>
+const cats = [
+  {l:'Onboarding y Reconocimiento', v:8, c:'#7B5FFF'},
+  {l:'Infraestructura y Optimización', v:4, c:'#F4A93C'},
+  {l:'Políticas y Control', v:3, c:'#00FFD1'},
+  {l:'Reportes Operativos', v:3, c:'#5FD0FF'},
+  {l:'Gestión de Personal', v:3, c:'#FF7BC5'},
+  {l:'Supervisión Continua', v:1, c:'#B49BFF'},
+];
+
+// Legend
+document.getElementById('legend').innerHTML = cats.map(c=>
+  `<div class="li"><span class="sw" style="background:${c.c}"></span>${c.l}<b>${c.v}</b></div>`).join('');
+
+// Chart
+new Chart(document.getElementById('chart'), {
+  type:'doughnut',
+  data:{ labels:cats.map(c=>c.l),
+    datasets:[{ data:cats.map(c=>c.v), backgroundColor:cats.map(c=>c.c),
+      borderColor:'#080b16', borderWidth:3, hoverOffset:10 }] },
+  options:{ responsive:true, maintainAspectRatio:false, cutout:'62%',
+    plugins:{ legend:{display:false},
+      tooltip:{ backgroundColor:'#0d1220', borderColor:'#7B5FFF', borderWidth:1, padding:12,
+        titleFont:{family:'Exo 2'}, bodyFont:{family:'Orbitron'},
+        callbacks:{ label:(c)=>` ${c.parsed} actividades` } } } }
+});
+
+// Reveal animation
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      [...e.target.querySelectorAll('.task')].forEach((t,i)=>{
+        setTimeout(()=>t.classList.add('show'), i*70);
+      });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('[data-anim]').forEach(g=>io.observe(g));
+</script>
+</body>
+</html>
